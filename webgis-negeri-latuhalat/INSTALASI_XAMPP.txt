@@ -1,0 +1,88 @@
+============================================================
+  WEBGIS NEGERI LATUHALAT - CARA INSTALASI DI XAMPP
+  (Pemerintahan Negeri Adat Maluku - Versi 2.0 Upgrade)
+============================================================
+
+PERSIAPAN:
+  1. Install XAMPP (PHP 8.0+ direkomendasikan) dan jalankan
+     Apache + MySQL dari XAMPP Control Panel.
+  2. Salin folder "webgis-negeri-latuhalat" ke:
+       C:\xampp\htdocs\webgis-negeri-latuhalat
+     (Windows) atau /opt/lampp/htdocs/... (Linux).
+
+DATABASE:
+  1. Buka http://localhost/phpmyadmin
+  2. Buat database BARU dengan nama:
+       negeri_latuhalat_webgis
+     (collation: utf8mb4_unicode_ci)
+  3. Klik database tersebut → tab "Import" →
+     Pilih file: negeri_latuhalat_webgis.sql  →  klik "Kirim / Go"
+  4. Setelah sukses, JALANKAN patch upgrade:
+     tab "Import" lagi → pilih file: upgrade_negeri.sql →  "Kirim / Go"
+     (patch ini menambahkan tabel Saniri, Raja, Dokumen,
+      Soa, Activity Log, Visitor Stats, dan kolom keamanan
+      di tabel users. Aman dijalankan berulang.)
+
+AKSES APLIKASI:
+  • Portal Publik : http://localhost/webgis-negeri-latuhalat/
+  • Login Admin  : http://localhost/webgis-negeri-latuhalat/login.php
+
+AKUN DEMO (WAJIB DIUBAH SETELAH LOGIN):
+  ┌──────────┬──────────────┬──────────────────┐
+  │ Username │  Password    │  Peran           │
+  ├──────────┼──────────────┼──────────────────┤
+  │ admin    │ admin123     │ Administrator    │
+  │ operator │ operator123  │ Operator Negeri  │
+  │ kades    │ kades123     │ Raja Negeri      │
+  └──────────┴──────────────┴──────────────────┘
+
+MODUL BARU DI VERSI 2.0:
+  • Rebranding total: Desa → Negeri, Kades → Raja Negeri,
+    BPD → Saniri Negeri, Kaur/Kasi → Kaur/Kasi Negeri,
+    Aparatur Desa → Aparatur Negeri, dll.
+  • Modul RAJA NEGERI (profil, sambutan, visi-misi,
+    program kerja, SK, riwayat/silsilah raja).
+  • Modul SANIRI NEGERI (CRUD anggota, jabatan, komisi,
+    soa, SK pengangkatan, foto, dokumen pendukung,
+    status Aktif/Purna Tugas, riwayat pergantian).
+  • Modul DOKUMEN PEMERINTAHAN (upload PDF/DOC/DOCX/ZIP/RAR,
+    kategori Peraturan Negeri, Keputusan Raja, RPJM, RKP,
+    APB Negeri, SOP, dll. + recycle bin + counter unduhan).
+  • Dashboard admin baru bertema Maluku Elegan (navy #0B2E4F
+    + emas #D4A24C) - sidebar, statistik animasi, Chart.js,
+    SweetAlert2, AOS animation, jam digital, quick action.
+  • Halaman publik baru: /raja.php, /saniri.php, /dokumen.php
+  • Keamanan: password bcrypt otomatis, session timeout 60 mnt,
+    lockout 15 mnt setelah 5 percobaan gagal, CSRF token,
+    validasi MIME + ekstensi + ukuran upload (10 MB),
+    audit log (activity_logs) untuk semua CRUD.
+  • Folder uploads/ dengan .htaccess block eksekusi PHP.
+
+STRUKTUR FOLDER:
+  webgis-negeri-latuhalat/
+   ├─ admin/               (panel admin - butuh login)
+   │   ├─ index.php         Dashboard modern
+   │   ├─ manage_saniri.php CRUD Saniri Negeri
+   │   ├─ manage_raja.php   CRUD profil Raja Negeri
+   │   ├─ manage_dokumen.php Upload & kelola dokumen
+   │   └─ manage.php        CRUD generic tabel lain
+   ├─ config/              (konfigurasi DB & helper)
+   ├─ includes/            (navbar, header, footer publik)
+   ├─ uploads/             (file yang diunggah - 0777)
+   │   ├─ saniri/  raja/  dokumen/  aparatur/
+   │   └─ .htaccess        (blokir PHP)
+   ├─ negeri_latuhalat_webgis.sql   ← import #1
+   ├─ upgrade_negeri.sql            ← import #2 (patch)
+   └─ [halaman publik].php ...
+
+TROUBLESHOOTING:
+  • "Koneksi Database Gagal": pastikan MySQL XAMPP hidup,
+    nama database sama persis dengan negeri_latuhalat_webgis.
+  • Upload gagal: pastikan folder uploads/ writable
+    (chmod 0777 uploads/  di Linux; Windows biasanya sudah OK).
+  • Login "akun terkunci": tunggu 15 menit atau kosongkan
+    kolom locked_until di tabel users lewat phpMyAdmin.
+
+============================================================
+  Pemerintah Negeri Latuhalat, Kec. Nusaniwe - Kota Ambon
+============================================================

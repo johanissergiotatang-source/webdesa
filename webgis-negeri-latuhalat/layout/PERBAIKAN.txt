@@ -1,0 +1,24 @@
+Perbaikan v3.1 — 3 permintaan
+=================================
+
+1) Dashboard "Negeri Latuhalat dalam Angka" dipindahkan
+   - Sebelumnya berada di bagian paling bawah beranda sehingga halaman
+     terlihat sangat panjang ke bawah.
+   - Sekarang tampil tepat di bawah Hero (menggantikan blok 6 kartu ringkas
+     yang isinya duplikat). File: index.php.
+
+2) Perangkat WebGIS (Fullscreen / Cetak Peta / Export GeoJSON)
+   - Sebelumnya tombol tidak berfungsi karena variabel `map` bersifat lokal
+     di dalam DOMContentLoaded (tidak bisa diakses skrip perangkat).
+   - Sekarang map di-ekspose sebagai `window.map`, dan skrip perangkat
+     menunggu map siap sebelum memasang kontrol. Layer wisata/UMKM/sarpras
+     juga di-ekspose sehingga tombol "Export GeoJSON" langsung berfungsi.
+   - Skrip juga memberi fallback fullscreen native jika plugin Leaflet
+     fullscreen tidak termuat. File: webgis.php, includes/section_webgis_tools.php.
+
+3) Nomor WhatsApp
+   - Diubah menjadi 082239716755 (format internasional 6282239716755) di:
+     - includes/whatsapp_button.php (default)
+     - upgrade_v3.sql (nilai awal saat install baru)
+     - upgrade_perbaikan.sql (UPDATE untuk instalasi yang sudah ada — import
+       ulang file ini di phpMyAdmin agar nomor lama tergantikan)
